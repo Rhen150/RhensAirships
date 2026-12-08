@@ -1,0 +1,1536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Assets>
+  <MeshAtlas Id="Airships_MeshAtlas" Path="Meshes/Airships_MeshAtlas.glb" />
+
+  <Texture Id="Airships_Diffuse" Path="Textures/Airships_Diffuse.png" Category="Vessel" />
+  <Texture Id="Airships_Normal" Path="Textures/Airships_Normal.png" Category="Vessel" />
+  <Texture Id="Airships_PBR" Path="Textures/Airships_PBR.png" Category="Vessel" />
+  <PbrMaterial Id="Airships_Material">
+    <Diffuse Ref="Airships_Diffuse" />
+    <Normal Ref="Airships_Normal" />
+    <AoRoughMetal Ref="Airships_PBR" />
+  </PbrMaterial>
+
+  <SubPart Id="Airships_Subpart_Envelope">
+    <Components>
+      <PartModel Key="Airships_Subpart_Envelope_Model">
+        <Mesh Ref="Airships_Envelope" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Envelope_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <SubPart Id="Airships_Subpart_EnvelopeFlap">
+    <Components>
+      <PartModel Key="Airships_Subpart_EnvelopeFlap_Model">
+        <Mesh Ref="Airships_EnvelopeFlap" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_EnvelopeFlap_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- 20 m long, 5 m across at scale 1, nose toward +X. Resized per axis in the editor. -->
+  <Part Id="Airships_Prefab_Envelope">
+    <SubParts>
+      <SubPart Key="Airships_Envelope_1" Ref="Airships_Subpart_Envelope" />
+      <!-- Tail control surfaces, hinged on the fins' trailing edges; EnvelopeFlaps.cs swings them.
+           Elevators on the side fins (0 and 180 deg about X), rudders on the top and bottom. -->
+      <SubPart Key="Airships_Envelope_Elevator_1" Ref="Airships_Subpart_EnvelopeFlap">
+        <Transform>
+          <Position X="-9.2366" Y="0.6373" Z="0" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_Envelope_Rudder_1" Ref="Airships_Subpart_EnvelopeFlap">
+        <Transform>
+          <Position X="-9.2366" Y="0" Z="0.6373" />
+          <Rotation X="1.5708" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_Envelope_Elevator_2" Ref="Airships_Subpart_EnvelopeFlap">
+        <Transform>
+          <Position X="-9.2366" Y="-0.6373" Z="0" />
+          <Rotation X="3.14159" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_Envelope_Rudder_2" Ref="Airships_Subpart_EnvelopeFlap">
+        <Transform>
+          <Position X="-9.2366" Y="0" Z="-0.6373" />
+          <Rotation X="4.71239" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="_fwd">
+        <Transform>
+          <Position X="10" />
+        </Transform>
+      </Connector>
+      <Connector Key="_aft">
+        <Transform>
+          <Position X="-10" />
+          <Rotation Z="3.14159" />
+        </Transform>
+      </Connector>
+      <!-- Underside, for a gondola: connector +X turned onto part -Z. -->
+      <Connector Key="_keel">
+        <Transform>
+          <Position Z="-2.5" />
+          <Rotation Y="1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_Gondola">
+    <Components>
+      <PartModel Key="Airships_Subpart_Gondola_Model">
+        <Mesh Ref="Airships_Gondola" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gondola_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- A placeholder car, 3 x 1.6 x 1.4 m, hung from an envelope's keel by its roof. -->
+  <Part Id="Airships_Prefab_Gondola">
+    <SubParts>
+      <SubPart Key="Airships_Gondola_1" Ref="Airships_Subpart_Gondola" />
+    </SubParts>
+    <Connectors>
+      <!-- Roof: connector +X turned onto part +Z. -->
+      <Connector Key="_roof">
+        <Transform>
+          <Position Z="0.7" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_FanE120">
+    <Components>
+      <PartModel Key="Airships_Subpart_FanE120_Model">
+        <Mesh Ref="Airships_FanE120" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_FanE120_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- 1.25 m duct, thrust along +X. Mounts by the top of its duct. -->
+  <Part Id="Airships_Prefab_FanE120">
+    <SubParts>
+      <SubPart Key="Airships_FanE120_1" Ref="Airships_Subpart_FanE120" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="0.700" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_FanE460">
+    <Components>
+      <PartModel Key="Airships_Subpart_FanE460_Model">
+        <Mesh Ref="Airships_FanE460" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_FanE460_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- 4.66 m duct, thrust along +X. Mounts by the top of its duct. -->
+  <Part Id="Airships_Prefab_FanE460">
+    <SubParts>
+      <SubPart Key="Airships_FanE460_1" Ref="Airships_Subpart_FanE460" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="2.610" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_WaterTank">
+    <Components>
+      <PartModel Key="Airships_Subpart_WaterTank_Model">
+        <Mesh Ref="Airships_WaterTank" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_WaterTank_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- 1.3 m long, 1.25 m across, axis along X. Mounts by its side. -->
+  <Part Id="Airships_Prefab_WaterTank">
+    <SubParts>
+      <SubPart Key="Airships_WaterTank_1" Ref="Airships_Subpart_WaterTank" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="0.625" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_WingRect">
+    <Components>
+      <PartModel Key="Airships_Subpart_WingRect_Model">
+        <Mesh Ref="Airships_WingRect" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_WingRect_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- Straight Wing: 8.0 m span along +Y from the root, NACA 0012 section. -->
+  <Part Id="Airships_Prefab_WingRect">
+    <SubParts>
+      <SubPart Key="Airships_WingRect_1" Ref="Airships_Subpart_WingRect" />
+    </SubParts>
+    <Connectors>
+      <!-- Root: connector +X turned onto part -Y. -->
+      <Connector Key="_root">
+        <Transform>
+          <Rotation Z="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_WingTaper">
+    <Components>
+      <PartModel Key="Airships_Subpart_WingTaper_Model">
+        <Mesh Ref="Airships_WingTaper" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_WingTaper_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- Tapered Wing: 8.0 m span along +Y from the root, NACA 0012 section. -->
+  <Part Id="Airships_Prefab_WingTaper">
+    <SubParts>
+      <SubPart Key="Airships_WingTaper_1" Ref="Airships_Subpart_WingTaper" />
+    </SubParts>
+    <Connectors>
+      <!-- Root: connector +X turned onto part -Y. -->
+      <Connector Key="_root">
+        <Transform>
+          <Rotation Z="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_WingSwept">
+    <Components>
+      <PartModel Key="Airships_Subpart_WingSwept_Model">
+        <Mesh Ref="Airships_WingSwept" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_WingSwept_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- Swept Wing: 8.0 m span along +Y from the root, NACA 0010 section. -->
+  <Part Id="Airships_Prefab_WingSwept">
+    <SubParts>
+      <SubPart Key="Airships_WingSwept_1" Ref="Airships_Subpart_WingSwept" />
+    </SubParts>
+    <Connectors>
+      <!-- Root: connector +X turned onto part -Y. -->
+      <Connector Key="_root">
+        <Transform>
+          <Rotation Z="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_WingDelta">
+    <Components>
+      <PartModel Key="Airships_Subpart_WingDelta_Model">
+        <Mesh Ref="Airships_WingDelta" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_WingDelta_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- Delta Wing: 6.0 m span along +Y from the root, NACA 0008 section. -->
+  <Part Id="Airships_Prefab_WingDelta">
+    <SubParts>
+      <SubPart Key="Airships_WingDelta_1" Ref="Airships_Subpart_WingDelta" />
+    </SubParts>
+    <Connectors>
+      <!-- Root: connector +X turned onto part -Y. -->
+      <Connector Key="_root">
+        <Transform>
+          <Rotation Z="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- Procedural wing. It is drawn with the tapered wing's mesh until the mod has built its own
+       shape into one of the Airships_WingSlot_NN meshes; the shape travels in the part's Scale. -->
+  <SubPart Id="Airships_Subpart_WingProc">
+    <Components>
+      <PartModel Key="Airships_Subpart_WingProc_Model">
+        <Mesh Ref="Airships_WingTaper" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_WingTaper_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <Part Id="Airships_Prefab_WingProc">
+    <SubParts>
+      <SubPart Key="Airships_WingProc_1" Ref="Airships_Subpart_WingProc" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_root">
+        <Transform>
+          <Rotation Z="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_DieselTank">
+    <Components>
+      <PartModel Key="Airships_Subpart_DieselTank_Model">
+        <Mesh Ref="Airships_DieselTank" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_DieselTank_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- 1.3 m long, 1.25 m across. Mounts by its top. -->
+  <Part Id="Airships_Prefab_DieselTank">
+    <SubParts>
+      <SubPart Key="Airships_DieselTank_1" Ref="Airships_Subpart_DieselTank" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="0.625" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_H2Tank">
+    <Components>
+      <PartModel Key="Airships_Subpart_H2Tank_Model">
+        <Mesh Ref="Airships_H2Tank" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_H2Tank_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- 1.6 m long, 1 m across. Mounts by its top. -->
+  <Part Id="Airships_Prefab_H2Tank">
+    <SubParts>
+      <SubPart Key="Airships_H2Tank_1" Ref="Airships_Subpart_H2Tank" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="0.5" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_FuelCellStack">
+    <Components>
+      <PartModel Key="Airships_Subpart_FuelCellStack_Model">
+        <Mesh Ref="Airships_FuelCellStack" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_FuelCellStack_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- 1.6 x 0.9 x 0.9 m. Mounts by its top. -->
+  <Part Id="Airships_Prefab_FuelCellStack">
+    <SubParts>
+      <SubPart Key="Airships_FuelCellStack_1" Ref="Airships_Subpart_FuelCellStack" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="0.45" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_LH2Cryotank">
+    <Components>
+      <PartModel Key="Airships_Subpart_LH2Cryotank_Model">
+        <Mesh Ref="Airships_LH2Cryotank" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LH2Cryotank_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- 10 m long, 3.8 m across, axis along X. Hangs inside the hull by its top. -->
+  <Part Id="Airships_Prefab_LH2Cryotank">
+    <SubParts>
+      <SubPart Key="Airships_LH2Cryotank_1" Ref="Airships_Subpart_LH2Cryotank" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="1.9" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_GensetA03">
+    <Components>
+      <PartModel Key="Airships_Subpart_GensetA03_Model">
+        <Mesh Ref="Airships_GensetA03" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_GensetA03_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- 1.4 x 0.9 x 0.9 m. Mounts by its top. -->
+  <Part Id="Airships_Prefab_GensetA03">
+    <SubParts>
+      <SubPart Key="Airships_GensetA03_1" Ref="Airships_Subpart_GensetA03" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="0.45" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_FuelCellPS200">
+    <Components>
+      <PartModel Key="Airships_Subpart_FuelCellPS200_Model">
+        <Mesh Ref="Airships_FuelCellPS200" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_FuelCellPS200_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- 1.0 x 0.8 x 0.6 m. Mounts by its top. -->
+  <Part Id="Airships_Prefab_FuelCellPS200">
+    <SubParts>
+      <SubPart Key="Airships_FuelCellPS200_1" Ref="Airships_Subpart_FuelCellPS200" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="0.3" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- LTAK lift pod: the owner's model, one sub-part per moving piece. LiftPodPart.cs places the
+       nacelle, spinners and blades every step (tilt, spin, fold, pitch); these transforms are the
+       rest pose the editor shows: thrust up, blades out. The whole pod, strut included, is at half
+       the size of the owner's model (build_placeholders.py POD_SCALE). Origin on the tilt pivot, +X forward,
+       strut out along -Y to its mount. The mirror pod is the same part turned 180 deg about Z. -->
+  <SubPart Id="Airships_Subpart_LiftPodStrut">
+    <Components>
+      <PartModel Key="Airships_Subpart_LiftPodStrut_Model">
+        <Mesh Ref="Airships_LiftPod_Strut" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LiftPod_Strut_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <SubPart Id="Airships_Subpart_LiftPodNacelle">
+    <Components>
+      <PartModel Key="Airships_Subpart_LiftPodNacelle_Model">
+        <Mesh Ref="Airships_LiftPod_Nacelle" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LiftPod_Nacelle_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <SubPart Id="Airships_Subpart_LiftPodLiftSpinner">
+    <Components>
+      <PartModel Key="Airships_Subpart_LiftPodLiftSpinner_Model">
+        <Mesh Ref="Airships_LiftPod_LiftSpinner" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LiftPod_LiftSpinner_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <SubPart Id="Airships_Subpart_LiftPodLiftBlade">
+    <Components>
+      <PartModel Key="Airships_Subpart_LiftPodLiftBlade_Model">
+        <Mesh Ref="Airships_LiftPod_LiftBlade" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LiftPod_LiftBlade_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <SubPart Id="Airships_Subpart_LiftPodPropSpinner">
+    <Components>
+      <PartModel Key="Airships_Subpart_LiftPodPropSpinner_Model">
+        <Mesh Ref="Airships_LiftPod_PropSpinner" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LiftPod_PropSpinner_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <SubPart Id="Airships_Subpart_LiftPodPropBlade">
+    <Components>
+      <PartModel Key="Airships_Subpart_LiftPodPropBlade_Model">
+        <Mesh Ref="Airships_LiftPod_PropBlade" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LiftPod_PropBlade_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <Part Id="Airships_Prefab_LiftPod">
+    <SubParts>
+      <SubPart Key="Airships_LiftPod_Strut_1" Ref="Airships_Subpart_LiftPodStrut" />
+      <SubPart Key="Airships_LiftPod_Nacelle_1" Ref="Airships_Subpart_LiftPodNacelle" />
+      <SubPart Key="Airships_LiftPod_LiftSpinner_1" Ref="Airships_Subpart_LiftPodLiftSpinner" />
+      <SubPart Key="Airships_LiftPod_PropSpinner_1" Ref="Airships_Subpart_LiftPodPropSpinner" />
+      <SubPart Key="Airships_LiftPod_LiftBlade_1" Ref="Airships_Subpart_LiftPodLiftBlade">
+        <Transform>
+          <Position X="-0.0040" Y="-0.4210" Z="-0.8108" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LiftPod_LiftBlade_2" Ref="Airships_Subpart_LiftPodLiftBlade">
+        <Transform>
+          <Position X="0.3666" Y="0.2071" Z="-0.8108" />
+          <Rotation Z="2.09440" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LiftPod_LiftBlade_3" Ref="Airships_Subpart_LiftPodLiftBlade">
+        <Transform>
+          <Position X="-0.3626" Y="0.2139" Z="-0.8108" />
+          <Rotation Z="4.18879" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LiftPod_PropBlade_1" Ref="Airships_Subpart_LiftPodPropBlade">
+        <Transform>
+          <Position X="0.1373" Y="0.0000" Z="0.7933" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LiftPod_PropBlade_2" Ref="Airships_Subpart_LiftPodPropBlade">
+        <Transform>
+          <Position X="0.0686" Y="0.1189" Z="0.7933" />
+          <Rotation Z="1.04720" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LiftPod_PropBlade_3" Ref="Airships_Subpart_LiftPodPropBlade">
+        <Transform>
+          <Position X="-0.0686" Y="0.1189" Z="0.7933" />
+          <Rotation Z="2.09440" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LiftPod_PropBlade_4" Ref="Airships_Subpart_LiftPodPropBlade">
+        <Transform>
+          <Position X="-0.1373" Y="0.0000" Z="0.7933" />
+          <Rotation Z="3.14159" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LiftPod_PropBlade_5" Ref="Airships_Subpart_LiftPodPropBlade">
+        <Transform>
+          <Position X="-0.0686" Y="-0.1189" Z="0.7933" />
+          <Rotation Z="4.18879" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LiftPod_PropBlade_6" Ref="Airships_Subpart_LiftPodPropBlade">
+        <Transform>
+          <Position X="0.0686" Y="-0.1189" Z="0.7933" />
+          <Rotation Z="5.23599" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <!-- The strut's end: connector +X turned onto part -Y, into the hull. -->
+      <Connector Key="_mount">
+        <Transform>
+          <Position X="0" Y="-3.7015" Z="0.3588" />
+          <Rotation Z="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- The owner's wing panels (WingPart.LtakShape): the owner's mesh at half size, origin at the
+       root's mid-chord, +X along the root chord toward the leading edge, +Z up off the panel; the
+       left panel spans +Y, the right -Y. -->
+  <SubPart Id="Airships_Subpart_LtakWingL">
+    <Components>
+      <PartModel Key="Airships_Subpart_LtakWingL_Model">
+        <Mesh Ref="Airships_LtakWing_L" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LtakWing_L_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_LtakWingL">
+    <SubParts>
+      <SubPart Key="Airships_LtakWingL_1" Ref="Airships_Subpart_LtakWingL" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_root">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_LtakWingR">
+    <Components>
+      <PartModel Key="Airships_Subpart_LtakWingR_Model">
+        <Mesh Ref="Airships_LtakWing_R" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LtakWing_R_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_LtakWingR">
+    <SubParts>
+      <SubPart Key="Airships_LtakWingR_1" Ref="Airships_Subpart_LtakWingR" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_root">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- The owner's separate lift rotor, pusher propeller and strut (2026-10-05), at half the size of
+       the owner's model (build_placeholders.py NEW_PARTS). RotorUnits.cs moves the pieces: the
+       rotor spins and folds its blades (streamline or Osprey), the pusher spins, pitches its
+       blades and swings about its strut's end. These transforms are the rest pose: blades out.
+       Lift rotor: origin on the shaft at the blades' hinge height, +X forward, +Z up (thrust);
+       it mounts by the top of its motor. Pusher: origin on the swing pivot (the strut's end), +X
+       the shaft (thrust), +Z the swing axis. Strut: in its pusher's axes, pusher end at the origin. -->
+  <SubPart Id="Airships_Subpart_LiftRotorMotor">
+    <Components>
+      <PartModel Key="Airships_Subpart_LiftRotorMotor_Model">
+        <Mesh Ref="Airships_LiftRotor_Motor" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LiftRotor_Motor_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_LiftRotorSpinner">
+    <Components>
+      <PartModel Key="Airships_Subpart_LiftRotorSpinner_Model">
+        <Mesh Ref="Airships_LiftRotor_Spinner" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LiftRotor_Spinner_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_LiftRotorBlade">
+    <Components>
+      <PartModel Key="Airships_Subpart_LiftRotorBlade_Model">
+        <Mesh Ref="Airships_LiftRotor_Blade" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_LiftRotor_Blade_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_LiftRotor">
+    <SubParts>
+      <SubPart Key="Airships_LiftRotor_Motor_1" Ref="Airships_Subpart_LiftRotorMotor" />
+      <SubPart Key="Airships_LiftRotor_Spinner_1" Ref="Airships_Subpart_LiftRotorSpinner" />
+      <SubPart Key="Airships_LiftRotor_Blade_1" Ref="Airships_Subpart_LiftRotorBlade">
+        <Transform>
+          <Position X="-0.5614" Y="0.0053" Z="0" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LiftRotor_Blade_2" Ref="Airships_Subpart_LiftRotorBlade">
+        <Transform>
+          <Position X="0.2761" Y="-0.4888" Z="0" />
+          <Rotation Z="2.09440" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LiftRotor_Blade_3" Ref="Airships_Subpart_LiftRotorBlade">
+        <Transform>
+          <Position X="0.2853" Y="0.4835" Z="0" />
+          <Rotation Z="4.18879" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <!-- The top of the motor: connector +X turned onto part +Z, up into the gondola. -->
+      <Connector Key="_mount">
+        <Transform>
+          <Position X="0" Y="0" Z="0.872" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_PusherNacelle">
+    <Components>
+      <PartModel Key="Airships_Subpart_PusherNacelle_Model">
+        <Mesh Ref="Airships_Pusher_Nacelle" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Pusher_Nacelle_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_PusherSpinner">
+    <Components>
+      <PartModel Key="Airships_Subpart_PusherSpinner_Model">
+        <Mesh Ref="Airships_Pusher_Spinner" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Pusher_Spinner_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_PusherBlade">
+    <Components>
+      <PartModel Key="Airships_Subpart_PusherBlade_Model">
+        <Mesh Ref="Airships_Pusher_Blade" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Pusher_Blade_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_PusherProp">
+    <SubParts>
+      <SubPart Key="Airships_Pusher_Nacelle_1" Ref="Airships_Subpart_PusherNacelle" />
+      <SubPart Key="Airships_Pusher_Spinner_1" Ref="Airships_Subpart_PusherSpinner" />
+      <SubPart Key="Airships_Pusher_Blade_1" Ref="Airships_Subpart_PusherBlade">
+        <Transform>
+          <Position X="1.0578" Y="-0.1586" Z="0.0915" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_Pusher_Blade_2" Ref="Airships_Subpart_PusherBlade">
+        <Transform>
+          <Position X="1.0578" Y="-0.1586" Z="-0.0916" />
+          <Rotation X="1.04720" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_Pusher_Blade_3" Ref="Airships_Subpart_PusherBlade">
+        <Transform>
+          <Position X="1.0578" Y="-0.0000" Z="-0.1831" />
+          <Rotation X="2.09440" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_Pusher_Blade_4" Ref="Airships_Subpart_PusherBlade">
+        <Transform>
+          <Position X="1.0578" Y="0.1586" Z="-0.0916" />
+          <Rotation X="3.14159" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_Pusher_Blade_5" Ref="Airships_Subpart_PusherBlade">
+        <Transform>
+          <Position X="1.0578" Y="0.1586" Z="0.0916" />
+          <Rotation X="4.18879" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_Pusher_Blade_6" Ref="Airships_Subpart_PusherBlade">
+        <Transform>
+          <Position X="1.0578" Y="0.0000" Z="0.1831" />
+          <Rotation X="5.23599" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <!-- The swing pivot, where the strut ends: connector +X turned onto part +Z, along the strut. -->
+      <Connector Key="_mount">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <SubPart Id="Airships_Subpart_PropStrut">
+    <Components>
+      <PartModel Key="Airships_Subpart_PropStrut_Model">
+        <Mesh Ref="Airships_PropStrut" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_PropStrut_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_PropStrut">
+    <SubParts>
+      <SubPart Key="Airships_PropStrut_1" Ref="Airships_Subpart_PropStrut" />
+    </SubParts>
+    <Connectors>
+      <!-- The hull end, (-2.329, 0, 4.120): connector +X along the strut, into the envelope. -->
+      <Connector Key="_mount">
+        <Transform>
+          <Position X="-2.329" Y="0" Z="4.1195" />
+          <Rotation Y="-2.0852" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- LTAK landing gear (the owner's model at half size). blender/build_gear_anim.py bakes the
+       owner's GearRig into Animations/Airships_Prefab_LandingGear_Anim.glb; KSA's
+       KeyframeAnimationModule plays it to deploy and retract, matching sub-parts by Key. Origin:
+       the fairing's, 2.32 m below its top. -->
+  <SubPart Id="Airships_Subpart_GearFairing">
+    <Components>
+      <PartModel Key="Airships_Subpart_GearFairing_Model">
+        <Mesh Ref="Airships_Gear_Fairing" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gear_Fairing_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_GearHydSleeve">
+    <Components>
+      <PartModel Key="Airships_Subpart_GearHydSleeve_Model">
+        <Mesh Ref="Airships_Gear_HydSleeve" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gear_HydSleeve_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_GearRod">
+    <Components>
+      <PartModel Key="Airships_Subpart_GearRod_Model">
+        <Mesh Ref="Airships_Gear_Rod" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gear_Rod_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_GearCarriage">
+    <Components>
+      <PartModel Key="Airships_Subpart_GearCarriage_Model">
+        <Mesh Ref="Airships_Gear_Carriage" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gear_Carriage_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_GearWheelF">
+    <Components>
+      <PartModel Key="Airships_Subpart_GearWheelF_Model">
+        <Mesh Ref="Airships_Gear_WheelF" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gear_WheelF_VM" />
+      </MeshView>
+      <Collider Key="WheelCollider">
+        <Colliders>
+          <Cylinder Key="WheelCylinder">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthY M="0.376" />
+            <Radius M="0.234" />
+          </Cylinder>
+        </Colliders>
+      </Collider>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_GearWheelR">
+    <Components>
+      <PartModel Key="Airships_Subpart_GearWheelR_Model">
+        <Mesh Ref="Airships_Gear_WheelR" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gear_WheelR_VM" />
+      </MeshView>
+      <Collider Key="WheelCollider">
+        <Colliders>
+          <Cylinder Key="WheelCylinder">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthY M="0.376" />
+            <Radius M="0.234" />
+          </Cylinder>
+        </Colliders>
+      </Collider>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_GearDoor">
+    <Components>
+      <PartModel Key="Airships_Subpart_GearDoor_Model">
+        <Mesh Ref="Airships_Gear_Door" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gear_Door_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_GearSuspSleeve">
+    <Components>
+      <PartModel Key="Airships_Subpart_GearSuspSleeve_Model">
+        <Mesh Ref="Airships_Gear_SuspSleeve" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gear_SuspSleeve_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_GearSuspRod">
+    <Components>
+      <PartModel Key="Airships_Subpart_GearSuspRod_Model">
+        <Mesh Ref="Airships_Gear_SuspRod" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gear_SuspRod_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <!-- The floodlight's lens on the fairing's front: glows white, and carries a spot light
+       (AirshipsGameData.xml); NavLights.cs shows both only while the gear is down. -->
+  <!-- The floodlight lens glows only faintly (a dim Emissive): at full glow it dazzled; the light
+       itself is the spot light. -->
+  <Texture Id="Airships_NavWhite_Diffuse" Path="Textures/Airships_NavWhite_Diffuse.png" Category="Vessel" />
+  <Texture Id="Airships_FloodLens_Emissive" Path="Textures/Airships_FloodLens_Emissive.png" Category="Vessel" />
+  <PbrMaterial Id="Airships_Mat_FloodLens">
+    <Diffuse Ref="Airships_NavWhite_Diffuse" />
+    <Normal Ref="Airships_Normal" />
+    <AoRoughMetal Ref="Airships_PBR" />
+    <Emissive Ref="Airships_FloodLens_Emissive" />
+  </PbrMaterial>
+  <SubPart Id="Airships_Subpart_GearFloodLens">
+    <Components>
+      <PartModel Key="Airships_Subpart_GearFloodLens_Model">
+        <Mesh Ref="Airships_Gear_FloodLens" />
+        <Material Ref="Airships_Mat_FloodLens" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Gear_FloodLens_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+
+  <Part Id="Airships_Prefab_LandingGear">
+    <SubParts>
+      <SubPart Key="Airships_LandingGear_Fairing_1" Ref="Airships_Subpart_GearFairing">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_HydSleeve_1" Ref="Airships_Subpart_GearHydSleeve">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_Rod_1" Ref="Airships_Subpart_GearRod">
+        <Transform>
+          <Position X="0.0058" Y="0" Z="-0.332" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_Carriage_1" Ref="Airships_Subpart_GearCarriage">
+        <Transform>
+          <Position X="0.0058" Y="0" Z="-0.332" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_WheelF_1" Ref="Airships_Subpart_GearWheelF">
+        <Transform>
+          <Position X="-0.5876" Y="0" Z="-0.3865" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_WheelR_1" Ref="Airships_Subpart_GearWheelR">
+        <Transform>
+          <Position X="0.5992" Y="0" Z="-0.3865" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_DoorL_1" Ref="Airships_Subpart_GearDoor">
+        <Transform>
+          <Position X="0.2486" Y="0.2181" Z="-0.6749" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_DoorR_1" Ref="Airships_Subpart_GearDoor">
+        <Transform>
+          <Position X="-0.2486" Y="-0.2181" Z="-0.6749" />
+          <Rotation Z="3.14159" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_SuspSleeveA_1" Ref="Airships_Subpart_GearSuspSleeve">
+        <Transform>
+          <Position X="-0.16" Y="0" Z="0.1227" />
+          <Rotation Y="0.25738" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_SuspSleeveB_1" Ref="Airships_Subpart_GearSuspSleeve">
+        <Transform>
+          <Position X="0.1715" Y="0" Z="0.1227" />
+          <Rotation Y="0.25738" Z="-3.14159" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_SuspRodA_1" Ref="Airships_Subpart_GearSuspRod">
+        <Transform>
+          <Position X="-0.2627" Y="0" Z="-0.2674" />
+          <Rotation Y="0.25738" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="Airships_LandingGear_SuspRodB_1" Ref="Airships_Subpart_GearSuspRod">
+        <Transform>
+          <Position X="0.2742" Y="0" Z="-0.2674" />
+          <Rotation Y="0.25738" Z="-3.14159" />
+        </Transform>
+      </SubPart>
+      <!-- Appended last: KSA pairs saved sub-parts by position. On the fairing, which does not move. -->
+      <SubPart Key="Airships_LandingGear_FloodLens_1" Ref="Airships_Subpart_GearFloodLens">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <!-- The fairing's top: connector +X turned onto part +Z, up into the hull. -->
+      <Connector Key="_mount">
+        <Transform>
+          <Position X="0" Y="0" Z="2.32" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- The owner's LTAK gondola pieces (blender/source/GondolaPieces.blend, at half size): each piece
+       is its own part, origin where the owner put it, hung under the envelope by its top. -->
+  <SubPart Id="Airships_Subpart_GondolaCockpit">
+    <Components>
+      <PartModel Key="Airships_Subpart_GondolaCockpit_Model">
+        <Mesh Ref="Airships_GondolaCockpit" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_GondolaCockpit_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_GondolaCockpit">
+    <SubParts>
+      <SubPart Key="Airships_GondolaCockpit_1" Ref="Airships_Subpart_GondolaCockpit" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="1.5" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <!-- The owner's trim ballast tank (blender/source/TrimTank.blend): 4 m long, 1 m wide, 2 m tall,
+       its origin 0.5 m above its floor. Hangs inside the hull from its top. -->
+  <SubPart Id="Airships_Subpart_TrimTank">
+    <Components>
+      <PartModel Key="Airships_Subpart_TrimTank_Model">
+        <Mesh Ref="Airships_TrimTank" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_TrimTank_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_TrimTank">
+    <SubParts>
+      <SubPart Key="Airships_TrimTank_1" Ref="Airships_Subpart_TrimTank" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="1.5" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_GondolaFuselage1x2">
+    <Components>
+      <PartModel Key="Airships_Subpart_GondolaFuselage1x2_Model">
+        <Mesh Ref="Airships_GondolaFuselage1x2" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_GondolaFuselage1x2_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_GondolaFuselage1x2">
+    <SubParts>
+      <SubPart Key="Airships_GondolaFuselage1x2_1" Ref="Airships_Subpart_GondolaFuselage1x2" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="1.5" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_GondolaAdapter1to2">
+    <Components>
+      <PartModel Key="Airships_Subpart_GondolaAdapter1to2_Model">
+        <Mesh Ref="Airships_GondolaAdapter1to2" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_GondolaAdapter1to2_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_GondolaAdapter1to2">
+    <SubParts>
+      <SubPart Key="Airships_GondolaAdapter1to2_1" Ref="Airships_Subpart_GondolaAdapter1to2" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="1.5" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_GondolaFuselage2x6">
+    <Components>
+      <PartModel Key="Airships_Subpart_GondolaFuselage2x6_Model">
+        <Mesh Ref="Airships_GondolaFuselage2x6" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_GondolaFuselage2x6_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_GondolaFuselage2x6">
+    <SubParts>
+      <SubPart Key="Airships_GondolaFuselage2x6_1" Ref="Airships_Subpart_GondolaFuselage2x6" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="1.5" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_GondolaFuselage2x2">
+    <Components>
+      <PartModel Key="Airships_Subpart_GondolaFuselage2x2_Model">
+        <Mesh Ref="Airships_GondolaFuselage2x2" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_GondolaFuselage2x2_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_GondolaFuselage2x2">
+    <SubParts>
+      <SubPart Key="Airships_GondolaFuselage2x2_1" Ref="Airships_Subpart_GondolaFuselage2x2" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="1.5" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_GondolaFuselage1x6">
+    <Components>
+      <PartModel Key="Airships_Subpart_GondolaFuselage1x6_Model">
+        <Mesh Ref="Airships_GondolaFuselage1x6" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_GondolaFuselage1x6_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_GondolaFuselage1x6">
+    <SubParts>
+      <SubPart Key="Airships_GondolaFuselage1x6_1" Ref="Airships_Subpart_GondolaFuselage1x6" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="1.5" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_GondolaCap">
+    <Components>
+      <PartModel Key="Airships_Subpart_GondolaCap_Model">
+        <Mesh Ref="Airships_GondolaCap" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_GondolaCap_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_GondolaCap">
+    <SubParts>
+      <SubPart Key="Airships_GondolaCap_1" Ref="Airships_Subpart_GondolaCap" />
+    </SubParts>
+    <Connectors>
+      <Connector Key="_mount">
+        <Transform>
+          <Position Z="1.6293" />
+          <Rotation Y="-1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- The owner's navigation lights (LTAK_Parts_002.blend, 2026-10-06; blender/extract_navlights.py).
+       Each a housing in the craft's material and a lens that glows (Emissive) and carries a KSA
+       point light (AirshipsGameData.xml). Part axes: origin at the base, +Z the way the lens faces.
+       The beacon has a second, unlit lens; NavLights.cs shows one or the other to flash it. -->
+  <Texture Id="Airships_NavRed_Diffuse" Path="Textures/Airships_NavRed_Diffuse.png" Category="Vessel" />
+  <Texture Id="Airships_NavRed_Emissive" Path="Textures/Airships_NavRed_Emissive.png" Category="Vessel" />
+  <PbrMaterial Id="Airships_Mat_NavRed">
+    <Diffuse Ref="Airships_NavRed_Diffuse" />
+    <Normal Ref="Airships_Normal" />
+    <AoRoughMetal Ref="Airships_PBR" />
+    <Emissive Ref="Airships_NavRed_Emissive" />
+  </PbrMaterial>
+  <Texture Id="Airships_NavGreen_Diffuse" Path="Textures/Airships_NavGreen_Diffuse.png" Category="Vessel" />
+  <Texture Id="Airships_NavGreen_Emissive" Path="Textures/Airships_NavGreen_Emissive.png" Category="Vessel" />
+  <PbrMaterial Id="Airships_Mat_NavGreen">
+    <Diffuse Ref="Airships_NavGreen_Diffuse" />
+    <Normal Ref="Airships_Normal" />
+    <AoRoughMetal Ref="Airships_PBR" />
+    <Emissive Ref="Airships_NavGreen_Emissive" />
+  </PbrMaterial>
+  <Texture Id="Airships_NavWhite_Emissive" Path="Textures/Airships_NavWhite_Emissive.png" Category="Vessel" />
+  <PbrMaterial Id="Airships_Mat_NavWhite">
+    <Diffuse Ref="Airships_NavWhite_Diffuse" />
+    <Normal Ref="Airships_Normal" />
+    <AoRoughMetal Ref="Airships_PBR" />
+    <Emissive Ref="Airships_NavWhite_Emissive" />
+  </PbrMaterial>
+  <Texture Id="Airships_BeaconOff_Diffuse" Path="Textures/Airships_BeaconOff_Diffuse.png" Category="Vessel" />
+  <PbrMaterial Id="Airships_Mat_BeaconOff">
+    <Diffuse Ref="Airships_BeaconOff_Diffuse" />
+    <Normal Ref="Airships_Normal" />
+    <AoRoughMetal Ref="Airships_PBR" />
+  </PbrMaterial>
+  <SubPart Id="Airships_Subpart_NavRedHousing">
+    <Components>
+      <PartModel Key="Airships_Subpart_NavRedHousing_Model">
+        <Mesh Ref="Airships_NavRed_Housing" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_NavRed_Housing_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_NavRedLens">
+    <Components>
+      <PartModel Key="Airships_Subpart_NavRedLens_Model">
+        <Mesh Ref="Airships_NavRed_Lens" />
+        <Material Ref="Airships_Mat_NavRed" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_NavRed_Lens_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_NavGreenHousing">
+    <Components>
+      <PartModel Key="Airships_Subpart_NavGreenHousing_Model">
+        <Mesh Ref="Airships_NavGreen_Housing" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_NavGreen_Housing_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_NavGreenLens">
+    <Components>
+      <PartModel Key="Airships_Subpart_NavGreenLens_Model">
+        <Mesh Ref="Airships_NavGreen_Lens" />
+        <Material Ref="Airships_Mat_NavGreen" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_NavGreen_Lens_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_NavWhiteFwdHousing">
+    <Components>
+      <PartModel Key="Airships_Subpart_NavWhiteFwdHousing_Model">
+        <Mesh Ref="Airships_NavWhiteFwd_Housing" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_NavWhiteFwd_Housing_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_NavWhiteFwdLens">
+    <Components>
+      <PartModel Key="Airships_Subpart_NavWhiteFwdLens_Model">
+        <Mesh Ref="Airships_NavWhiteFwd_Lens" />
+        <Material Ref="Airships_Mat_NavWhite" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_NavWhiteFwd_Lens_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_NavWhiteAftHousing">
+    <Components>
+      <PartModel Key="Airships_Subpart_NavWhiteAftHousing_Model">
+        <Mesh Ref="Airships_NavWhiteAft_Housing" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_NavWhiteAft_Housing_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_NavWhiteAftLens">
+    <Components>
+      <PartModel Key="Airships_Subpart_NavWhiteAftLens_Model">
+        <Mesh Ref="Airships_NavWhiteAft_Lens" />
+        <Material Ref="Airships_Mat_NavWhite" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_NavWhiteAft_Lens_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_BeaconHousing">
+    <Components>
+      <PartModel Key="Airships_Subpart_BeaconHousing_Model">
+        <Mesh Ref="Airships_Beacon_Housing" />
+        <Material Ref="Airships_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Beacon_Housing_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_BeaconLens">
+    <Components>
+      <PartModel Key="Airships_Subpart_BeaconLens_Model">
+        <Mesh Ref="Airships_Beacon_Lens" />
+        <Material Ref="Airships_Mat_NavRed" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Beacon_Lens_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="Airships_Subpart_BeaconLensOff">
+    <Components>
+      <PartModel Key="Airships_Subpart_BeaconLensOff_Model">
+        <Mesh Ref="Airships_Beacon_Lens" />
+        <Material Ref="Airships_Mat_BeaconOff" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="Airships_Beacon_Lens_VM" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_NavRed">
+    <SubParts>
+      <SubPart Key="Airships_NavRed_Housing_1" Ref="Airships_Subpart_NavRedHousing" />
+      <SubPart Key="Airships_NavRed_Lens_1" Ref="Airships_Subpart_NavRedLens" />
+    </SubParts>
+    <Connectors>
+      <!-- The base: connector +X turned onto part -Z, into the surface behind the light. -->
+      <Connector Key="_mount">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+          <Rotation Y="1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <Part Id="Airships_Prefab_NavGreen">
+    <SubParts>
+      <SubPart Key="Airships_NavGreen_Housing_1" Ref="Airships_Subpart_NavGreenHousing" />
+      <SubPart Key="Airships_NavGreen_Lens_1" Ref="Airships_Subpart_NavGreenLens" />
+    </SubParts>
+    <Connectors>
+      <!-- The base: connector +X turned onto part -Z, into the surface behind the light. -->
+      <Connector Key="_mount">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+          <Rotation Y="1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <Part Id="Airships_Prefab_NavWhiteFwd">
+    <SubParts>
+      <SubPart Key="Airships_NavWhiteFwd_Housing_1" Ref="Airships_Subpart_NavWhiteFwdHousing" />
+      <SubPart Key="Airships_NavWhiteFwd_Lens_1" Ref="Airships_Subpart_NavWhiteFwdLens" />
+    </SubParts>
+    <Connectors>
+      <!-- The base: connector +X turned onto part -Z, into the surface behind the light. -->
+      <Connector Key="_mount">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+          <Rotation Y="1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <Part Id="Airships_Prefab_NavWhiteAft">
+    <SubParts>
+      <SubPart Key="Airships_NavWhiteAft_Housing_1" Ref="Airships_Subpart_NavWhiteAftHousing" />
+      <SubPart Key="Airships_NavWhiteAft_Lens_1" Ref="Airships_Subpart_NavWhiteAftLens" />
+    </SubParts>
+    <Connectors>
+      <!-- The base: connector +X turned onto part -Z, into the surface behind the light. -->
+      <Connector Key="_mount">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+          <Rotation Y="1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+  <Part Id="Airships_Prefab_Beacon">
+    <SubParts>
+      <SubPart Key="Airships_Beacon_Housing_1" Ref="Airships_Subpart_BeaconHousing" />
+      <SubPart Key="Airships_Beacon_Lens_1" Ref="Airships_Subpart_BeaconLens" />
+      <SubPart Key="Airships_Beacon_LensOff_1" Ref="Airships_Subpart_BeaconLensOff" />
+    </SubParts>
+    <Connectors>
+      <!-- The base: connector +X turned onto part -Z, into the surface behind the light. -->
+      <Connector Key="_mount">
+        <Transform>
+          <Position X="0" Y="0" Z="0" />
+          <Rotation Y="1.5708" />
+        </Transform>
+      </Connector>
+    </Connectors>
+  </Part>
+</Assets>

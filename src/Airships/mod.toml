@@ -1,0 +1,14 @@
+# KSA reads this as a content mod, StarMap reads it as a code mod. One folder does both.
+# LTAK: Lighter Than Air Kitten. Part IDs, asset files and the code keep the old "Airships"
+# name, so saved crafts and their stored gas and fuel keep loading.
+name = "LTAK"
+
+# Listed one by one: a file left out of this list is never loaded, and nothing reports it.
+assets = [
+    "AirshipsAssets.xml",
+    "AirshipsGameData.xml",
+    "AirshipsSubstances.xml",
+]
+
+[StarMap]
+EntryAssembly = "LTAK"

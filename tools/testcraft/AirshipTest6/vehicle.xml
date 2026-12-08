@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 40 x 7.5 m envelope with a full one-tonne water tank under its keel: heavy until the
+     water goes. -->
+<VehicleSaveData Id="AirshipTest6" ActiveSequence="0">
+  <RootPartRef InstanceOf="Airships_Prefab_Envelope" LocalInstanceId="1" Stage="0">
+    <Transform>
+      <Position X="0" Y="0" Z="0" />
+      <Rotation X="0" Y="1.5708" Z="0" />
+      <Scale X="2" Y="1.5" Z="1.5" />
+    </Transform>
+    <SubPartRef InstanceOf="Airships_Subpart_Envelope" LocalInstanceId="2" Stage="0" />
+    <PartRef InstanceOf="Airships_Prefab_WaterTank" LocalInstanceId="3" Stage="0">
+      <Transform>
+        <Position X="-4.375" Y="0" Z="0" />
+        <Rotation X="0" Y="1.5708" Z="0" />
+        <Scale X="1" Y="1" Z="1" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="Airships_Subpart_WaterTank" LocalInstanceId="4" Stage="0" />
+    </PartRef>
+  </RootPartRef>
+</VehicleSaveData>

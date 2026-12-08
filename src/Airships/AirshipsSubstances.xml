@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Substances the airships need that KSA does not have. Diesel: KSA's Kerosene (Volatiles.xml)
+  copied, with diesel's storage density (840 kg/m3), a molar mass of about 170 g/mol and its own
+  colour; the thermal tables are kerosene's, close enough for a fuel that is only stored and burnt
+  by the mod's generators.
+-->
+<Assets>
+  <Substance Id="Diesel" DefaultPhase="Liquid">
+    <ShortName Value="Diesel" />
+    <Description Value="Automotive and aviation diesel for the airship generators. Close to kerosene, a little heavier." />
+    <Color R="0.85" G="0.62" B="0.16" />
+    <Gas>
+      <StorageTemperature K="490.44159259777405" />
+      <MolarMass GPerMol="170.0" />
+      <ThermalConditions>
+        <ThermalCondition>
+          <Temperature K="456.6990603192166" />
+          <HeatCapacityPerKgK J="2119.4142285914854" />
+          <ThermalConductivityPerMK W="0.020461950934636732" />
+          <Gamma Value="1.0274123221917804" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="525.4060692711503" />
+          <HeatCapacityPerKgK J="2391.47729066211" />
+          <ThermalConductivityPerMK W="0.026526438264667097" />
+          <Gamma Value="1.0242182725047775" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="604.4495415296245" />
+          <HeatCapacityPerKgK J="2665.7509230977303" />
+          <ThermalConductivityPerMK W="0.033713695599323294" />
+          <Gamma Value="1.0216725013814711" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="695.3845218465102" />
+          <HeatCapacityPerKgK J="2934.6716157058218" />
+          <ThermalConductivityPerMK W="0.04246646072660628" />
+          <Gamma Value="1.019647507055658" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="800.0" />
+          <HeatCapacityPerKgK J="3204.3488591598766" />
+          <ThermalConductivityPerMK W="0.05194417160290845" />
+          <Gamma Value="1.0179642730441305" />
+        </ThermalCondition>
+      </ThermalConditions>
+    </Gas>
+    <Liquid>
+      <StorageTemperature K="283.15" />
+      <BoilingTemperature K="456.6990603192166" />
+      <EnthalpyOfVaporizationPerKg J="274088.410519713" />
+      <MinStoragePressure Pa="157.5713295260605" />
+      <StorageDensity KgPerM3="840.0" />
+      <ThermalConditions>
+        <ThermalCondition>
+          <Temperature K="230.15" />
+          <HeatCapacityPerKgK J="1859.4519612562744" />
+          <ThermalConductivityPerMK W="0.13259837978010194" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="286.7872650798042" />
+          <HeatCapacityPerKgK J="2053.183289180564" />
+          <ThermalConductivityPerMK W="0.12417880247309962" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="343.4245301596083" />
+          <HeatCapacityPerKgK J="2261.84607816294" />
+          <ThermalConductivityPerMK W="0.11592555764388163" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="400.06179523941245" />
+          <HeatCapacityPerKgK J="2474.9081077201527" />
+          <ThermalConductivityPerMK W="0.10781749109170083" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="456.6990603192166" />
+          <HeatCapacityPerKgK J="2684.8761909287905" />
+          <ThermalConductivityPerMK W="0.0997877962762045" />
+        </ThermalCondition>
+      </ThermalConditions>
+    </Liquid>
+    <Solid>
+      <StorageTemperature K="178.2" />
+      <MeltingTemperature K="226.0" />
+      <EnthalpyOfFusionPerKg J="135145.44987979467" />
+      <StorageDensity KgPerM3="973.9444574353522" />
+      <ThermalConditions>
+        <ThermalCondition>
+          <Temperature K="11.3" />
+          <HeatCapacityPerKgK J="57.93802889693258" />
+          <ThermalConductivityPerMK W="0.26443300497112415" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="23.89659055375675" />
+          <HeatCapacityPerKgK J="150.00320534364403" />
+          <ThermalConductivityPerMK W="0.26443300497112415" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="50.535136291495256" />
+          <HeatCapacityPerKgK J="453.4062262749146" />
+          <ThermalConductivityPerMK W="0.26443300497112415" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="106.86880181735887" />
+          <HeatCapacityPerKgK J="878.8449363916292" />
+          <ThermalConductivityPerMK W="0.26443300497112415" />
+        </ThermalCondition>
+        <ThermalCondition>
+          <Temperature K="226.0" />
+          <HeatCapacityPerKgK J="1526.0285913278203" />
+          <ThermalConductivityPerMK W="0.26443300497112415" />
+        </ThermalCondition>
+      </ThermalConditions>
+    </Solid>
+  </Substance>
+</Assets>

@@ -1,0 +1,51 @@
+{
+  "pivot_blender": [
+    -0.5521624684333801,
+    0.0,
+    0.4694240093231201
+  ],
+  "lift_hinge0": [
+    -0.010635104961693287,
+    -1.1227455139160156,
+    -2.162245750427246
+  ],
+  "prop_hinge0": [
+    0.3661300837993622,
+    -1.6004054970153447e-08,
+    2.1155524253845215
+  ],
+  "lift_tip_radius": 15.085484596989406,
+  "prop_tip_radius": 5.678607654370299,
+  "strut_end": [
+    0.0,
+    -9.8707,
+    0.9568
+  ],
+  "strut_end_ring": 36,
+  "lift_fold_axis": [
+    1,
+    0,
+    0
+  ],
+  "lift_fold_sign": 1,
+  "prop_pitch_axis": [
+    1,
+    0,
+    0
+  ],
+  "nacelle_min_z": -4.444558143615723,
+  "strut_bounds": [
+    [
+      -0.864,
+      -20.271,
+      -0.632
+    ],
+    [
+      0.864,
+      -0.0,
+      1.534
+    ]
+  ],
+  "note": "full-size model values with the cant removed; the build halves the pod (POD_SCALE) and LiftPodPart applies the cant; lift blades cut to 60% of their length (2026-10-05)",
+  "cant_deg": 12.0
+}

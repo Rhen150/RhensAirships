@@ -1,0 +1,1186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Assets>
+  <Part Id="Airships_Prefab_Envelope" Modify="Patch" DisplayName="Airship Envelope">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <!-- A stand-in: the mod writes the real structure-plus-gas mass every frame. -->
+      <SolidSphereMass>
+        <Mass Kg="197" />
+        <Radius M="2.5" />
+      </SolidSphereMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <!-- Capsule along collider Y, turned onto part X. ScaleHooks rescales it per axis. -->
+      <Collider Key="EnvelopeCollider">
+        <Colliders>
+          <Capsule Key="EnvelopeCapsule">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <Collider2Asmb X="0" Y="0" Z="1.5708" />
+            <LengthY M="15" />
+            <Radius M="2.5" />
+          </Capsule>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_fwd" Modify="Patch" />
+      <Connector Key="_aft" Modify="Patch" />
+      <Connector Key="_keel" Modify="Patch" />
+    </Connectors>
+  </Part>
+
+  <!-- Flyable: a control station and a 50 kWh battery for the fans. -->
+  <Part Id="Airships_Prefab_Gondola" Modify="Patch" DisplayName="Airship Gondola (placeholder)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <Components Modify="Extend">
+      <Control />
+      <Battery>
+        <MaximumCapacity J="180000000" />
+      </Battery>
+      <Collider Key="GondolaCollider">
+        <Colliders>
+          <Box Key="GondolaBox">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <LengthX M="3" />
+            <LengthY M="1.6" />
+            <LengthZ M="1.4" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="300" />
+        <LengthX M="3" />
+        <LengthY M="1.6" />
+        <LengthZ M="1.4" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Connectors Modify="Extend">
+      <Connector Key="_roof" Modify="Patch" />
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_FanE120" Modify="Patch" DisplayName="E-120 Electric Ducted Fan (120 kW)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Engines" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCylinderMass>
+        <Mass Kg="120" />
+        <Paf2Asmb Z="1.5708" />
+        <Length M="0.688" />
+        <Radius M="0.700" />
+      </SolidCylinderMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <!-- The mod sets the draw from the throttle each frame; KSA drains the batteries. -->
+      <PowerConsumer LightSwitch="true" LightIsActive="false">
+        <Consumed W="120000" />
+      </PowerConsumer>
+      <Collider Key="FanCollider">
+        <Colliders>
+          <Cylinder Key="FanCylinder">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <Collider2Asmb X="0" Y="0" Z="1.5708" />
+            <LengthY M="0.688" />
+            <Radius M="0.700" />
+          </Cylinder>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_FanE460" Modify="Patch" DisplayName="E-460 Electric Ducted Fan (460 kW)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Engines" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCylinderMass>
+        <Mass Kg="520" />
+        <Paf2Asmb Z="1.5708" />
+        <Length M="2.563" />
+        <Radius M="2.610" />
+      </SolidCylinderMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <!-- The mod sets the draw from the throttle each frame; KSA drains the batteries. -->
+      <PowerConsumer LightSwitch="true" LightIsActive="false">
+        <Consumed W="460000" />
+      </PowerConsumer>
+      <Collider Key="FanCollider">
+        <Colliders>
+          <Cylinder Key="FanCylinder">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <Collider2Asmb X="0" Y="0" Z="1.5708" />
+            <LengthY M="2.563" />
+            <Radius M="2.610" />
+          </Cylinder>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- Holds 1000 kg of water the mod tracks and dumps; this mass is the stand-in it overwrites. -->
+  <Part Id="Airships_Prefab_WaterTank" Modify="Patch" DisplayName="Water Ballast Tank (1 t)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Fuel Tanks" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCylinderMass>
+        <Mass Kg="1060" />
+        <Paf2Asmb Z="1.5708" />
+        <Length M="1.3" />
+        <Radius M="0.625" />
+      </SolidCylinderMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="TankCollider">
+        <Colliders>
+          <Cylinder Key="TankCylinder">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <Collider2Asmb X="0" Y="0" Z="1.5708" />
+            <LengthY M="1.3" />
+            <Radius M="0.625" />
+          </Cylinder>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_WingRect" Modify="Patch" DisplayName="Airship Straight Wing (8 m)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <!-- A stand-in: the mod writes the scaled mass at the centre of lift. -->
+      <SolidCuboidMass>
+        <Mass Kg="150" />
+        <LocationAsmb X="0.000" Y="4" />
+        <LengthX M="2.000" />
+        <LengthY M="8" />
+        <LengthZ M="0.240" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="WingCollider">
+        <Colliders>
+          <Box Key="WingBox">
+            <LocationAsmb X="0.000" Y="4" Z="0" />
+            <LengthX M="2.000" />
+            <LengthY M="8" />
+            <LengthZ M="0.240" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_root" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_WingTaper" Modify="Patch" DisplayName="Airship Tapered Wing (8 m)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <!-- A stand-in: the mod writes the scaled mass at the centre of lift. -->
+      <SolidCuboidMass>
+        <Mass Kg="140" />
+        <LocationAsmb X="0.000" Y="4" />
+        <LengthX M="2.600" />
+        <LengthY M="8" />
+        <LengthZ M="0.312" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="WingCollider">
+        <Colliders>
+          <Box Key="WingBox">
+            <LocationAsmb X="0.000" Y="4" Z="0" />
+            <LengthX M="2.600" />
+            <LengthY M="8" />
+            <LengthZ M="0.312" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_root" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_WingSwept" Modify="Patch" DisplayName="Airship Swept Wing (8 m)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <!-- A stand-in: the mod writes the scaled mass at the centre of lift. -->
+      <SolidCuboidMass>
+        <Mass Kg="140" />
+        <LocationAsmb X="-1.609" Y="4" />
+        <LengthX M="5.819" />
+        <LengthY M="8" />
+        <LengthZ M="0.260" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="WingCollider">
+        <Colliders>
+          <Box Key="WingBox">
+            <LocationAsmb X="-1.609" Y="4" Z="0" />
+            <LengthX M="5.819" />
+            <LengthY M="8" />
+            <LengthZ M="0.260" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_root" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_WingDelta" Modify="Patch" DisplayName="Airship Delta Wing (6 m)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <!-- A stand-in: the mod writes the scaled mass at the centre of lift. -->
+      <SolidCuboidMass>
+        <Mass Kg="170" />
+        <LocationAsmb X="-0.002" Y="3" />
+        <LengthX M="5.004" />
+        <LengthY M="6" />
+        <LengthZ M="0.400" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="WingCollider">
+        <Colliders>
+          <Box Key="WingBox">
+            <LocationAsmb X="-0.002" Y="3" Z="0" />
+            <LengthX M="5.004" />
+            <LengthY M="6" />
+            <LengthZ M="0.400" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_root" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- Mass and collider here are stand-ins; the mod sizes both from the wing's shape. -->
+  <Part Id="Airships_Prefab_WingProc" Modify="Patch" DisplayName="Airship Wing (procedural)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="140" />
+        <LocationAsmb Y="4" />
+        <LengthX M="2" />
+        <LengthY M="8" />
+        <LengthZ M="0.3" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="WingCollider">
+        <Colliders>
+          <Box Key="WingBox">
+            <LocationAsmb X="0" Y="4" Z="0" />
+            <LengthX M="2" />
+            <LengthY M="8" />
+            <LengthZ M="0.3" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_root" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_LtakWingL" Modify="Patch" DisplayName="LTAK Wing, Left (the owner's, 21 m)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="230" />
+        <LocationAsmb Y="10.6" />
+        <LengthX M="1.2" />
+        <LengthY M="21.2" />
+        <LengthZ M="0.25" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="WingCollider">
+        <Colliders>
+          <Box Key="WingBox">
+            <LocationAsmb X="0" Y="10.6" Z="0" />
+            <LengthX M="1.2" />
+            <LengthY M="21.2" />
+            <LengthZ M="0.25" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_root" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_LtakWingR" Modify="Patch" DisplayName="LTAK Wing, Right (the owner's, 21 m)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="230" />
+        <LocationAsmb Y="-10.6" />
+        <LengthX M="1.2" />
+        <LengthY M="21.2" />
+        <LengthZ M="0.25" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="WingCollider">
+        <Colliders>
+          <Box Key="WingBox">
+            <LocationAsmb X="0" Y="-10.6" Z="0" />
+            <LengthX M="1.2" />
+            <LengthY M="21.2" />
+            <LengthZ M="0.25" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_root" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- Fuel tanks and generators: the mod tracks the contents and writes the masses. -->
+  <Part Id="Airships_Prefab_DieselTank" Modify="Patch" DisplayName="Diesel Tank (800 kg)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Fuel Tanks" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidSphereMass>
+        <Mass Kg="855" />
+        <Radius M="0.5" />
+      </SolidSphereMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="DieselTankCollider">
+        <Colliders>
+          <Cylinder Key="Body">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <Collider2Asmb X="0" Y="0" Z="1.5708" />
+            <LengthY M="1.3" />
+            <Radius M="0.625" />
+          </Cylinder>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_H2Tank" Modify="Patch" DisplayName="Liquid Hydrogen Tank (71 kg)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Fuel Tanks" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidSphereMass>
+        <Mass Kg="321" />
+        <Radius M="0.5" />
+      </SolidSphereMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="H2TankCollider">
+        <Colliders>
+          <Cylinder Key="Body">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <Collider2Asmb X="0" Y="0" Z="1.5708" />
+            <LengthY M="1.6" />
+            <Radius M="0.5" />
+          </Cylinder>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_GensetA03" Modify="Patch" DisplayName="A03 Diesel Genset (338 kW)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Electrical" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidSphereMass>
+        <Mass Kg="363" />
+        <Radius M="0.5" />
+      </SolidSphereMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="GensetA03Collider">
+        <Colliders>
+          <Box Key="Body">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <LengthX M="1.4" />
+            <LengthY M="0.9" />
+            <LengthZ M="0.9" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- 1.6 MW PEM stack with its cooling and air supply, 800 kg (GeneratorSpec.FuelCellStack). -->
+  <Part Id="Airships_Prefab_FuelCellStack" Modify="Patch" DisplayName="FC-1600 Fuel Cell Stack (1.6 MW)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Electrical" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="800" />
+        <LengthX M="1.6" />
+        <LengthY M="0.9" />
+        <LengthZ M="0.9" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="FuelCellStackCollider">
+        <Colliders>
+          <Box Key="Body">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <LengthX M="1.6" />
+            <LengthY M="0.9" />
+            <LengthZ M="0.9" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- 10 m long, 3.8 m across, inside the hull; the mod writes the mass (TankSpec.CryoHydrogen). -->
+  <Part Id="Airships_Prefab_LH2Cryotank" Modify="Patch" DisplayName="LH2 Cryotank (7.4 t)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Fuel Tanks" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCylinderMass>
+        <Mass Kg="14800" />
+        <Paf2Asmb Z="1.5708" />
+        <Length M="10" />
+        <Radius M="1.9" />
+      </SolidCylinderMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="LH2CryotankCollider">
+        <Colliders>
+          <Cylinder Key="Body">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <Collider2Asmb X="0" Y="0" Z="1.5708" />
+            <LengthY M="10" />
+            <Radius M="1.9" />
+          </Cylinder>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_FuelCellPS200" Modify="Patch" DisplayName="PS-200 Fuel Cell (200 kW)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Electrical" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidSphereMass>
+        <Mass Kg="180" />
+        <Radius M="0.5" />
+      </SolidSphereMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="FuelCellPS200Collider">
+        <Colliders>
+          <Box Key="Body">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <LengthX M="1.0" />
+            <LengthY M="0.8" />
+            <LengthZ M="0.6" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <!-- 3 t: three 120 kg lift blades, six 15 kg propeller blades, both motors, the lift rotor's
+       reduction gearbox, the tilt drive, nacelle and 4.5 m strut. LiftPodPart sets the draw each step. -->
+  <Part Id="Airships_Prefab_LiftPod" Modify="Patch" DisplayName="LTAK Lift Pod (450 kW lift rotor, 1.5 MW propeller)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Engines" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="750" />
+        <LengthX M="1.9" />
+        <LengthY M="2.3" />
+        <LengthZ M="4.5" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <PowerConsumer LightSwitch="true" LightIsActive="false">
+        <Consumed W="1950000" />
+      </PowerConsumer>
+      <!-- Nacelle and strut only: the rotor blades are left out so a 24 m disk cannot catch the ground. -->
+      <Collider Key="PodCollider">
+        <Colliders>
+          <Box Key="PodNacelle">
+            <LocationAsmb X="0" Y="0" Z="-0.045" />
+            <LengthX M="0.94" />
+            <LengthY M="0.94" />
+            <LengthZ M="3.26" />
+          </Box>
+          <Box Key="PodStrut">
+            <LocationAsmb X="0" Y="-2.05" Z="0.17" />
+            <LengthX M="0.65" />
+            <LengthY M="3.3" />
+            <LengthZ M="0.81" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- The owner's separate lift rotor: three 7.5 m blades, a 900 kW motor and its gearbox. -->
+  <Part Id="Airships_Prefab_LiftRotor" Modify="Patch" DisplayName="LTAK Lift Rotor (900 kW, 15 m)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Engines" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="800" />
+        <LocationAsmb Z="0.4" />
+        <LengthX M="1.7" />
+        <LengthY M="1.7" />
+        <LengthZ M="1.2" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <PowerConsumer LightSwitch="true" LightIsActive="false">
+        <Consumed W="900000" />
+      </PowerConsumer>
+      <!-- Motor and spinner only: the blades are left out so a 15 m disk cannot catch the ground. -->
+      <Collider Key="LiftRotorCollider">
+        <Colliders>
+          <Box Key="LiftRotorBody">
+            <LocationAsmb X="0" Y="0" Z="0.2" />
+            <LengthX M="1.7" />
+            <LengthY M="1.7" />
+            <LengthZ M="1.3" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- The owner's pusher propeller: six blades, a 1.5 MW motor and the swing drive. -->
+  <Part Id="Airships_Prefab_PusherProp" Modify="Patch" DisplayName="LTAK Pusher Propeller (1.5 MW, swings to steer)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Engines" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="420" />
+        <LengthX M="1.8" />
+        <LengthY M="1" />
+        <LengthZ M="1" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <PowerConsumer LightSwitch="true" LightIsActive="false">
+        <Consumed W="1500000" />
+      </PowerConsumer>
+      <Collider Key="PusherCollider">
+        <Colliders>
+          <Box Key="PusherNacelle">
+            <LocationAsmb X="0" Y="0" Z="0" />
+            <LengthX M="1.8" />
+            <LengthY M="1" />
+            <LengthZ M="1" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- The pusher's strut: carbon, 4.7 m from the envelope to the swing pivot. -->
+  <Part Id="Airships_Prefab_PropStrut" Modify="Patch" DisplayName="LTAK Propeller Strut">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="140" />
+        <LocationAsmb X="-1.16" Y="0" Z="2.06" />
+        <LengthX M="1" />
+        <LengthY M="0.5" />
+        <LengthZ M="4.7" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <KeyframeAnimation Id="Airships_Prefab_LandingGear_Anim" Path="Animations/Airships_Prefab_LandingGear_Anim.glb" />
+  <!-- Deploys and retracts with KSA's own Deploy/Retract (part menu) or G. The wheels carry the
+       colliders and move with the animation, so the craft stands on them once they are down. -->
+  <Part Id="Airships_Prefab_LandingGear" Modify="Patch" DisplayName="LTAK Landing Gear">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Landing" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="250" />
+        <LocationAsmb Z="0.4" />
+        <LengthX M="1.8" />
+        <LengthY M="0.5" />
+        <LengthZ M="3" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <KeyframeAnimationModule Key="LandingGearAnimation" ShowDeployRetract="true">
+        <KeyframeAnimation Ref="Airships_Prefab_LandingGear_Anim" />
+      </KeyframeAnimationModule>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <!-- The owner's LTAK gondola pieces. Box colliders and masses from each piece's bounds; the
+       cockpit carries the control module and the battery the placeholder gondola had. -->
+  <Part Id="Airships_Prefab_GondolaCockpit" Modify="Patch" DisplayName="LTAK Gondola Cockpit">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <Components Modify="Extend">
+      <Control />
+      <Battery>
+        <MaximumCapacity J="180000000" />
+      </Battery>
+      <Collider Key="GondolaCollider">
+        <Colliders>
+          <Box Key="GondolaBox">
+            <LocationAsmb X="0.6556" Y="0" Z="0.5" />
+            <LengthX M="1.3112" />
+            <LengthY M="1" />
+            <LengthZ M="2" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="250" />
+        <LocationAsmb X="0.6556" Y="0" Z="0.5" />
+        <LengthX M="1.3112" />
+        <LengthY M="1" />
+        <LengthZ M="2" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <!-- Trim ballast tank: 60 kg empty (a fabric bladder in a light frame), up to 6 t of water (TankSpec.TrimWater); the mod writes the mass. -->
+  <Part Id="Airships_Prefab_TrimTank" Modify="Patch" DisplayName="LTAK Trim Ballast Tank (6 t)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Fuel Tanks" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="1700" />
+        <LocationAsmb X="0" Y="0" Z="0.5" />
+        <LengthX M="4" />
+        <LengthY M="1" />
+        <LengthZ M="2" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="TrimTankCollider">
+        <Colliders>
+          <Box Key="TrimTankBox">
+            <LocationAsmb X="0" Y="0" Z="0.5" />
+            <LengthX M="4" />
+            <LengthY M="1" />
+            <LengthZ M="2" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+
+  <Part Id="Airships_Prefab_GondolaFuselage1x2" Modify="Patch" DisplayName="LTAK Gondola Section, narrow 1 m">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="32" />
+        <LocationAsmb X="0.5" Y="0" Z="0.5" />
+        <LengthX M="1" />
+        <LengthY M="1" />
+        <LengthZ M="2" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="GondolaCollider">
+        <Colliders>
+          <Box Key="GondolaBox">
+            <LocationAsmb X="0.5" Y="0" Z="0.5" />
+            <LengthX M="1" />
+            <LengthY M="1" />
+            <LengthZ M="2" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <Part Id="Airships_Prefab_GondolaAdapter1to2" Modify="Patch" DisplayName="LTAK Gondola Adapter, narrow to wide">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="128" />
+        <LocationAsmb X="0" Y="0" Z="0.5" />
+        <LengthX M="2" />
+        <LengthY M="2" />
+        <LengthZ M="2" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="GondolaCollider">
+        <Colliders>
+          <Box Key="GondolaBox">
+            <LocationAsmb X="0" Y="0" Z="0.5" />
+            <LengthX M="2" />
+            <LengthY M="2" />
+            <LengthZ M="2" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <Part Id="Airships_Prefab_GondolaFuselage2x6" Modify="Patch" DisplayName="LTAK Gondola Section, wide 3 m">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="192" />
+        <LocationAsmb X="-2.5" Y="0" Z="0.5" />
+        <LengthX M="3" />
+        <LengthY M="2" />
+        <LengthZ M="2" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="GondolaCollider">
+        <Colliders>
+          <Box Key="GondolaBox">
+            <LocationAsmb X="-2.5" Y="0" Z="0.5" />
+            <LengthX M="3" />
+            <LengthY M="2" />
+            <LengthZ M="2" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <Part Id="Airships_Prefab_GondolaFuselage2x2" Modify="Patch" DisplayName="LTAK Gondola Section, wide 1 m">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="64" />
+        <LocationAsmb X="-1.5" Y="0" Z="0.5" />
+        <LengthX M="1" />
+        <LengthY M="2" />
+        <LengthZ M="2" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="GondolaCollider">
+        <Colliders>
+          <Box Key="GondolaBox">
+            <LocationAsmb X="-1.5" Y="0" Z="0.5" />
+            <LengthX M="1" />
+            <LengthY M="2" />
+            <LengthZ M="2" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <Part Id="Airships_Prefab_GondolaFuselage1x6" Modify="Patch" DisplayName="LTAK Gondola Section, narrow 3 m">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="96" />
+        <LocationAsmb X="0" Y="0" Z="0.5" />
+        <LengthX M="3" />
+        <LengthY M="1" />
+        <LengthZ M="2" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="GondolaCollider">
+        <Colliders>
+          <Box Key="GondolaBox">
+            <LocationAsmb X="0" Y="0" Z="0.5" />
+            <LengthX M="3" />
+            <LengthY M="1" />
+            <LengthZ M="2" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <Part Id="Airships_Prefab_GondolaCap" Modify="Patch" DisplayName="LTAK Gondola Tail Cap">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Structural" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="16" />
+        <LocationAsmb X="0.25" Y="0" Z="0.6293" />
+        <LengthX M="0.5" />
+        <LengthY M="1" />
+        <LengthZ M="2" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Components Modify="Extend">
+      <Collider Key="GondolaCollider">
+        <Colliders>
+          <Box Key="GondolaBox">
+            <LocationAsmb X="0.25" Y="0" Z="0.6293" />
+            <LengthX M="0.5" />
+            <LengthY M="1" />
+            <LengthZ M="2" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <!-- Navigation lights: a few kilograms each; the lens carries a point light just in front of it
+       (part +Z), always on. The beacon's light is switched with its flash (NavLights.cs). -->
+  <Part Id="Airships_Prefab_NavRed" Modify="Patch" DisplayName="Navigation Light, Red (port)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Lights" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="4" />
+        <LocationAsmb Z="0.05" />
+        <LengthX M="0.25" />
+        <LengthY M="0.25" />
+        <LengthZ M="0.3" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_NavRedLens" Modify="Patch">
+    <Components Modify="Extend">
+      <Light>
+        <Type>Point</Type>
+        <Transform>
+          <Position X="0" Y="0" Z="0.3" />
+        </Transform>
+        <Range Value="12" />
+        <Intensity Value="15" />
+        <Color R="1" G="0.05" B="0.03" />
+      </Light>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_NavGreen" Modify="Patch" DisplayName="Navigation Light, Green (starboard)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Lights" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="4" />
+        <LocationAsmb Z="0.05" />
+        <LengthX M="0.25" />
+        <LengthY M="0.25" />
+        <LengthZ M="0.3" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_NavGreenLens" Modify="Patch">
+    <Components Modify="Extend">
+      <Light>
+        <Type>Point</Type>
+        <Transform>
+          <Position X="0" Y="0" Z="0.3" />
+        </Transform>
+        <Range Value="12" />
+        <Intensity Value="15" />
+        <Color R="0.05" G="1" B="0.1" />
+      </Light>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_NavWhiteFwd" Modify="Patch" DisplayName="Navigation Light, White (forward)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Lights" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="4" />
+        <LocationAsmb Z="0.05" />
+        <LengthX M="0.25" />
+        <LengthY M="0.25" />
+        <LengthZ M="0.3" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_NavWhiteFwdLens" Modify="Patch">
+    <Components Modify="Extend">
+      <Light>
+        <Type>Point</Type>
+        <Transform>
+          <Position X="0" Y="0" Z="0.3" />
+        </Transform>
+        <Range Value="12" />
+        <Intensity Value="15" />
+        <Color R="1" G="1" B="0.95" />
+      </Light>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_NavWhiteAft" Modify="Patch" DisplayName="Navigation Light, White (stern)">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Lights" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="4" />
+        <LocationAsmb Z="0.05" />
+        <LengthX M="0.25" />
+        <LengthY M="0.25" />
+        <LengthZ M="0.3" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_NavWhiteAftLens" Modify="Patch">
+    <Components Modify="Extend">
+      <Light>
+        <Type>Point</Type>
+        <Transform>
+          <Position X="0" Y="0" Z="0.3" />
+        </Transform>
+        <Range Value="12" />
+        <Intensity Value="15" />
+        <Color R="1" G="1" B="0.95" />
+      </Light>
+    </Components>
+  </SubPart>
+  <Part Id="Airships_Prefab_Beacon" Modify="Patch" DisplayName="Anti-Collision Beacon, Red">
+    <EditorTags Modify="Extend">
+      <EditorTag Ref="Lights" />
+    </EditorTags>
+    <InertMasses Modify="Extend">
+      <SolidCuboidMass>
+        <Mass Kg="4" />
+        <LocationAsmb Z="0.05" />
+        <LengthX M="0.25" />
+        <LengthY M="0.25" />
+        <LengthZ M="0.3" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <Connectors Modify="Extend">
+      <Connector Key="_mount" Modify="Patch">
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+  </Part>
+  <SubPart Id="Airships_Subpart_BeaconLens" Modify="Patch">
+    <Components Modify="Extend">
+      <Light>
+        <Type>Point</Type>
+        <Transform>
+          <Position X="0" Y="0" Z="0.3" />
+        </Transform>
+        <Range Value="25" />
+        <Intensity Value="40" />
+        <Color R="1" G="0.05" B="0.03" />
+      </Light>
+    </Components>
+  </SubPart>
+
+  <!-- The gear's floodlight: a spot light where the owner's SpotlightPosition marker sits in
+       LTAK_Parts_002.blend (model 1.9608 m forward of the fairing's origin, 0.6621 m down, halved
+       with the gear; blender/extract_gear_flood.py prints it), inside the owner's shroud, which is there to keep the light off
+       the envelope so it does not dazzle the crew: the lights are for lighting the ground. Very
+       bright, the owner's call: enough to put light on the ground from about 300 m (KSA's spot
+       falls off with distance; stock spotlights are intensity 10 over 5 m). -->
+  <SubPart Id="Airships_Subpart_GearFloodLens" Modify="Patch">
+    <Components Modify="Extend">
+      <Light>
+        <Type>Spot</Type>
+        <!-- Aimed 25 degrees down, the owner's call: a turn of 0.43633 rad about part +Y takes the
+             beam (part +X) to (cos 25, 0, -sin 25), toward the ground. -->
+        <Transform>
+          <Position X="0.9804" Y="0" Z="-0.33105" />
+          <Rotation Y="0.43633" />
+        </Transform>
+        <Range Value="500" />
+        <Intensity Value="100000" />
+        <Color R="1" G="0.97" B="0.9" />
+        <InnerAngle Value="0.3" />
+        <OuterAngle Value="0.7" />
+      </Light>
+    </Components>
+  </SubPart>
+</Assets>

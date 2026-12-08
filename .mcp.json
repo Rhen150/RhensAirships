@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ksa": {
+      "command": "python",
+      "args": ["tools/ksa-mcp/server.py"]
+    }
+  }
+}

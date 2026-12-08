@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AirshipTest4 with an 8 m wing on each lower flank of the envelope: the hybrid test craft.
+     The left wing is the right one turned upside down, which a symmetric wing does not mind. -->
+<VehicleSaveData Id="AirshipTest5" ActiveSequence="0">
+  <RootPartRef InstanceOf="Airships_Prefab_Envelope" LocalInstanceId="1" Stage="0">
+    <Transform>
+      <Position X="0" Y="0" Z="0" />
+      <Rotation X="0" Y="1.5708" Z="0" />
+      <Scale X="2.5" Y="1.6" Z="1.6" />
+    </Transform>
+    <PartConnectorRef Index="2" ConnectedLocalInstanceId="3" />
+    <SubPartRef InstanceOf="Airships_Subpart_Envelope" LocalInstanceId="2" Stage="0" />
+    <PartRef InstanceOf="Airships_Prefab_Gondola" LocalInstanceId="3" Stage="0">
+      <Transform>
+        <Position X="-4.7" Y="0" Z="0" />
+        <Rotation X="0" Y="1.5708" Z="0" />
+        <Scale X="1" Y="1" Z="1" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="Airships_Subpart_Gondola" LocalInstanceId="4" Stage="0" />
+      <PartRef InstanceOf="Airships_Prefab_FanE120" LocalInstanceId="5" Stage="0">
+        <Transform>
+          <Position X="-4.7" Y="2.0" Z="0" />
+          <Rotation X="0" Y="1.5708" Z="0" />
+          <Scale X="1" Y="1" Z="1" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="3" />
+        <SubPartRef InstanceOf="Airships_Subpart_FanE120" LocalInstanceId="6" Stage="0" />
+      </PartRef>
+      <PartRef InstanceOf="Airships_Prefab_FanE120" LocalInstanceId="7" Stage="0">
+        <Transform>
+          <Position X="-4.7" Y="-2.0" Z="0" />
+          <Rotation X="0" Y="1.5708" Z="0" />
+          <Scale X="1" Y="1" Z="1" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="3" />
+        <SubPartRef InstanceOf="Airships_Subpart_FanE120" LocalInstanceId="8" Stage="0" />
+      </PartRef>
+    </PartRef>
+    <PartRef InstanceOf="Airships_Prefab_WingRect" LocalInstanceId="9" Stage="0">
+      <Transform>
+        <Position X="-2.4" Y="3.2" Z="0" />
+        <Rotation X="0" Y="1.5708" Z="0" />
+        <Scale X="1" Y="1" Z="1" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="Airships_Subpart_WingRect" LocalInstanceId="10" Stage="0" />
+    </PartRef>
+    <PartRef InstanceOf="Airships_Prefab_WingRect" LocalInstanceId="11" Stage="0">
+      <Transform>
+        <Position X="-2.4" Y="-3.2" Z="0" />
+        <Rotation X="0" Y="1.5708" Z="3.1416" />
+        <Scale X="1" Y="1" Z="1" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="Airships_Subpart_WingRect" LocalInstanceId="12" Stage="0" />
+    </PartRef>
+  </RootPartRef>
+</VehicleSaveData>

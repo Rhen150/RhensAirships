@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AirshipTest5 with procedural wings: 10 m span, 3 m root, 1.2 m tip, 25 deg sweep, 12%.
+     The shape is packed into each wing's Scale (WingShapeCodec). -->
+<VehicleSaveData Id="AirshipTest7" ActiveSequence="0">
+  <RootPartRef InstanceOf="Airships_Prefab_Envelope" LocalInstanceId="1" Stage="0">
+    <Transform>
+      <Position X="0" Y="0" Z="0" />
+      <Rotation X="0" Y="1.5708" Z="0" />
+      <Scale X="2.5" Y="1.6" Z="1.6" />
+    </Transform>
+    <PartConnectorRef Index="2" ConnectedLocalInstanceId="3" />
+    <SubPartRef InstanceOf="Airships_Subpart_Envelope" LocalInstanceId="2" Stage="0" />
+    <PartRef InstanceOf="Airships_Prefab_Gondola" LocalInstanceId="3" Stage="0">
+      <Transform>
+        <Position X="-4.7" Y="0" Z="0" />
+        <Rotation X="0" Y="1.5708" Z="0" />
+        <Scale X="1" Y="1" Z="1" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="Airships_Subpart_Gondola" LocalInstanceId="4" Stage="0" />
+      <PartRef InstanceOf="Airships_Prefab_FanE120" LocalInstanceId="5" Stage="0">
+        <Transform>
+          <Position X="-4.7" Y="2.0" Z="0" />
+          <Rotation X="0" Y="1.5708" Z="0" />
+          <Scale X="1" Y="1" Z="1" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="3" />
+        <SubPartRef InstanceOf="Airships_Subpart_FanE120" LocalInstanceId="6" Stage="0" />
+      </PartRef>
+      <PartRef InstanceOf="Airships_Prefab_FanE120" LocalInstanceId="7" Stage="0">
+        <Transform>
+          <Position X="-4.7" Y="-2.0" Z="0" />
+          <Rotation X="0" Y="1.5708" Z="0" />
+          <Scale X="1" Y="1" Z="1" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="3" />
+        <SubPartRef InstanceOf="Airships_Subpart_FanE120" LocalInstanceId="8" Stage="0" />
+      </PartRef>
+    </PartRef>
+    <PartRef InstanceOf="Airships_Prefab_WingProc" LocalInstanceId="9" Stage="0">
+      <Transform>
+        <Position X="-2.4" Y="3.2" Z="0" />
+        <Rotation X="0" Y="1.5708" Z="0" />
+        <Scale X="1.001000003" Y="1.00012000055" Z="1.00000000012" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="Airships_Subpart_WingProc" LocalInstanceId="10" Stage="0" />
+    </PartRef>
+    <PartRef InstanceOf="Airships_Prefab_WingProc" LocalInstanceId="11" Stage="0">
+      <Transform>
+        <Position X="-2.4" Y="-3.2" Z="0" />
+        <Rotation X="0" Y="1.5708" Z="3.1416" />
+        <Scale X="1.001000003" Y="1.00012000055" Z="1.00000000012" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="Airships_Subpart_WingProc" LocalInstanceId="12" Stage="0" />
+    </PartRef>
+  </RootPartRef>
+</VehicleSaveData>

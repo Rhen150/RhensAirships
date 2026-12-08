@@ -1,0 +1,7 @@
+bin/
+obj/
+*.user
+.vs/
+
+# Agent worktrees (Claude Code): separate checkouts, never part of this repo.
+.claude/worktrees/

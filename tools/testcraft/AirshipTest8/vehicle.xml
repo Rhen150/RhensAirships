@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A 60 x 10 m envelope, the gondola, two E-120 fans, an A03 diesel genset, a diesel tank and a
+     water ballast tank to catch the genset's exhaust water. -->
+<VehicleSaveData Id="AirshipTest8" ActiveSequence="0">
+  <RootPartRef InstanceOf="Airships_Prefab_Envelope" LocalInstanceId="1" Stage="0">
+    <Transform>
+      <Position X="0" Y="0" Z="0" />
+      <Rotation X="0" Y="1.5708" Z="0" />
+      <Scale X="3" Y="2" Z="2" />
+    </Transform>
+    <PartConnectorRef Index="2" ConnectedLocalInstanceId="3" />
+    <SubPartRef InstanceOf="Airships_Subpart_Envelope" LocalInstanceId="2" Stage="0" />
+    <PartRef InstanceOf="Airships_Prefab_Gondola" LocalInstanceId="3" Stage="0">
+      <Transform>
+        <Position X="-5.7" Y="0" Z="0" />
+        <Rotation X="0" Y="1.5708" Z="0" />
+        <Scale X="1" Y="1" Z="1" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="Airships_Subpart_Gondola" LocalInstanceId="4" Stage="0" />
+      <PartRef InstanceOf="Airships_Prefab_FanE120" LocalInstanceId="5" Stage="0">
+        <Transform>
+          <Position X="-5.7" Y="2.0" Z="0" />
+          <Rotation X="0" Y="1.5708" Z="0" />
+          <Scale X="1" Y="1" Z="1" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="3" />
+        <SubPartRef InstanceOf="Airships_Subpart_FanE120" LocalInstanceId="6" Stage="0" />
+      </PartRef>
+      <PartRef InstanceOf="Airships_Prefab_FanE120" LocalInstanceId="7" Stage="0">
+        <Transform>
+          <Position X="-5.7" Y="-2.0" Z="0" />
+          <Rotation X="0" Y="1.5708" Z="0" />
+          <Scale X="1" Y="1" Z="1" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="3" />
+        <SubPartRef InstanceOf="Airships_Subpart_FanE120" LocalInstanceId="8" Stage="0" />
+      </PartRef>
+      <PartRef InstanceOf="Airships_Prefab_GensetA03" LocalInstanceId="9" Stage="0">
+        <Transform>
+          <Position X="-6.85" Y="0" Z="0" />
+          <Rotation X="0" Y="1.5708" Z="0" />
+          <Scale X="1" Y="1" Z="1" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="3" />
+        <SubPartRef InstanceOf="Airships_Subpart_GensetA03" LocalInstanceId="10" Stage="0" />
+      </PartRef>
+      <PartRef InstanceOf="Airships_Prefab_DieselTank" LocalInstanceId="11" Stage="0">
+        <Transform>
+          <Position X="-7.0" Y="0" Z="1.6" />
+          <Rotation X="0" Y="1.5708" Z="0" />
+          <Scale X="1" Y="1" Z="1" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="3" />
+        <SubPartRef InstanceOf="Airships_Subpart_DieselTank" LocalInstanceId="12" Stage="0" />
+      </PartRef>
+      <PartRef InstanceOf="Airships_Prefab_WaterTank" LocalInstanceId="13" Stage="0">
+        <Transform>
+          <Position X="-7.0" Y="0" Z="-1.6" />
+          <Rotation X="0" Y="1.5708" Z="0" />
+          <Scale X="1" Y="1" Z="1" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="3" />
+        <SubPartRef InstanceOf="Airships_Subpart_WaterTank" LocalInstanceId="14" Stage="0" />
+      </PartRef>
+    </PartRef>
+  </RootPartRef>
+</VehicleSaveData>

@@ -1,0 +1,319 @@
+{
+ "note": "Owner's gondola pieces from LTAK_Parts_001.blend. Meshes (GondolaPieces.blend) are in part axes (+X forward, +Z up) about each piece's own origin, model scale (the game halves it). translation/rotation are the Blender world transforms; the envelope sits at envelope_translation, nose along +Y. trim_tanks: BallastTrimTank and BallastTrimTank.001 origins (their small pitch to follow the hull is left out). 2026-10-05: envelope 40 m across in the scene (scale 12, 8, 8), gondola and gear 5 m lower; trim tanks unchanged. 2026-10-06: layout re-extracted from LTAK_Parts_002.blend by blender/extract_gondola.py (the owner's longer gondola, 14 pieces; trim tanks lower); piece meshes unchanged.",
+ "envelope_translation": [
+  0.0,
+  0.0,
+  34.925315856933594
+ ],
+ "pieces": [
+  {
+   "object": "1m_GondolaCockpit",
+   "kind": "Cockpit",
+   "translation": [
+    0.0,
+    29.411354,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "1mx2m_Fuselage",
+   "kind": "Fuselage1x2",
+   "translation": [
+    0.0,
+    27.411354,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "1m2m_FuselageAdapter",
+   "kind": "Adapter1to2",
+   "translation": [
+    0.0,
+    25.411354,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "2mx6m_Fuselage",
+   "kind": "Fuselage2x6",
+   "translation": [
+    0.0,
+    25.411354,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "2mx2m_Fuselage.001",
+   "kind": "Fuselage2x2",
+   "translation": [
+    0.0,
+    19.411354,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "1m2m_FuselageAdapter.001",
+   "kind": "Adapter1to2",
+   "translation": [
+    0.0,
+    13.411354,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    0.0,
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "object": "1mx6m_fuselage.004",
+   "kind": "Fuselage1x6",
+   "translation": [
+    0.0,
+    8.411354,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "1mx6m_fuselage",
+   "kind": "Fuselage1x6",
+   "translation": [
+    0.0,
+    2.411354,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "1mx6m_fuselage.001",
+   "kind": "Fuselage1x6",
+   "translation": [
+    0.0,
+    -3.588646,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "1m2m_FuselageAdapter.002",
+   "kind": "Adapter1to2",
+   "translation": [
+    0.0,
+    -8.588646,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "2mx6m_Fuselage.001",
+   "kind": "Fuselage2x6",
+   "translation": [
+    0.0,
+    -8.588646,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "1m2m_FuselageAdapter.003",
+   "kind": "Adapter1to2",
+   "translation": [
+    0.0,
+    -18.588646,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    0.0,
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "object": "1mx6m_fuselage.002",
+   "kind": "Fuselage1x6",
+   "translation": [
+    0.0,
+    -23.588646,
+    13.923891
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "object": "1m_FuselageCap",
+   "kind": "Cap",
+   "translation": [
+    0.0,
+    -26.588646,
+    13.665318
+   ],
+   "rotation_wxyz": [
+    0.0,
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  }
+ ],
+ "extents": {
+  "Cockpit": [
+   -4.371138473402425e-08,
+   -1.0,
+   -1.0,
+   2.6224913597106934,
+   1.0,
+   3.0
+  ],
+  "Fuselage1x2": [
+   -4.371138473402425e-08,
+   -1.0,
+   -1.0,
+   2.0,
+   1.0,
+   3.0
+  ],
+  "Adapter1to2": [
+   -2.0,
+   -1.9999998807907104,
+   -1.0,
+   2.0,
+   2.0,
+   3.0
+  ],
+  "Fuselage2x6": [
+   -8.0,
+   -1.9999998807907104,
+   -1.0,
+   -1.9999998807907104,
+   2.000000238418579,
+   3.0
+  ],
+  "Fuselage2x2": [
+   -4.0,
+   -1.9999998807907104,
+   -1.0,
+   -1.9999998807907104,
+   2.000000238418579,
+   3.0
+  ],
+  "Fuselage1x6": [
+   -3.0,
+   -1.0000001192092896,
+   -1.0,
+   3.0,
+   1.0000001192092896,
+   3.0
+  ],
+  "Cap": [
+   -3.5762786865234375e-07,
+   -1.0,
+   -0.7414259910583496,
+   1.0,
+   1.0,
+   3.2585740089416504
+  ]
+ },
+ "landing_gear": {
+  "front": [
+   -1e-06,
+   54.812141,
+   13.897638
+  ],
+  "rear": [
+   0.0,
+   -98.416931,
+   15.541122
+  ]
+ },
+ "trim_tanks": {
+  "front": [
+   0.0,
+   98.587372,
+   22.415628
+  ],
+  "rear": [
+   0.0,
+   -77.420189,
+   21.480322
+  ]
+ },
+ "envelope_scale": [
+  12.0,
+  8.0,
+  8.0
+ ],
+ "side_gear": [
+  [
+   -9.045292,
+   0.630751,
+   14.004599
+  ],
+  [
+   9.045292,
+   0.630751,
+   14.004599
+  ]
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "lift_rotor": {
+    "model_scale_note": "full model size (twice game); build scales by 0.5",
+    "blade_hinge_radius": 1.1228,
+    "blade_hinge_z": 0.0,
+    "blade0_angle_deg": 179.46,
+    "blade_count": 3,
+    "tip_radius": 15.0855,
+    "mount_z": 1.7439,
+    "fold_streamline": "about the blade's hinge-frame +Y by -90 deg: tip to +Z (toward the motor)",
+    "fold_osprey": "about the hinge-frame +Z: every blade swings in the rotor plane to lie along part -X (aft)"
+  },
+  "pusher": {
+    "blade_hinge_x": 2.1155,
+    "blade_hinge_radius": 0.3661,
+    "blade0_angle_deg": 150.0,
+    "blade_count": 6,
+    "tip_radius": 5.6786,
+    "swing": "about part +Z through the origin (the strut end)",
+    "pitch": "about the blade's hinge-frame +X (its span)",
+    "nacelle_x": [
+      -1.746,
+      1.746
+    ]
+  },
+  "struts": {
+    "front": {
+      "far_end": [
+        -4.658,
+        -0.0,
+        8.239
+      ],
+      "z_range": [
+        0.0,
+        8.239
+      ]
+    },
+    "rear": {
+      "far_end": [
+        -4.658,
+        -0.0,
+        8.239
+      ],
+      "z_range": [
+        0.0,
+        8.239
+      ]
+    }
+  }
+}

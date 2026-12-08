@@ -1,0 +1,9 @@
+{
+  "_comment": "Wing planforms. build_placeholders.py meshes these; src/Airships/Sim/WingPlanform.cs must carry the same numbers (a test checks). Span runs +Y from the root at y=0, chord along X with the leading edge toward +X, sweep is of the leading edge.",
+  "planforms": [
+    { "id": "Rect",  "name": "Straight Wing", "span": 8.0, "rootChord": 2.0, "tipChord": 2.0, "sweepDeg": 0.0,  "thickness": 0.12, "massKg": 150 },
+    { "id": "Taper", "name": "Tapered Wing",  "span": 8.0, "rootChord": 2.6, "tipChord": 1.2, "sweepDeg": 6.0,  "thickness": 0.12, "massKg": 140 },
+    { "id": "Swept", "name": "Swept Wing",    "span": 8.0, "rootChord": 2.6, "tipChord": 1.2, "sweepDeg": 30.0, "thickness": 0.10, "massKg": 140 },
+    { "id": "Delta", "name": "Delta Wing",    "span": 6.0, "rootChord": 5.0, "tipChord": 0.4, "sweepDeg": 37.5, "thickness": 0.08, "massKg": 170 }
+  ]
+}
